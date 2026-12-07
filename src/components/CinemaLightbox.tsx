@@ -60,7 +60,7 @@ export function CinemaLightbox({ spot, onClose, onSelectSpot }: CinemaLightboxPr
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8"
           style={{
             backgroundColor: "rgba(9, 9, 11, 0.88)",
             backdropFilter: "blur(14px)",
@@ -129,9 +129,10 @@ export function CinemaLightbox({ spot, onClose, onSelectSpot }: CinemaLightboxPr
             <div className="relative aspect-[16/9] w-full bg-black">
               <iframe
                 key={spot.youtubeId}
-                src={`https://www.youtube-nocookie.com/embed/${spot.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                src={`https://www.youtube.com/embed/${spot.youtubeId}?autoplay=1&playsinline=1&rel=0`}
                 title={`${spot.client}: ${spot.title}`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 className="absolute inset-0 w-full h-full border-0"
               />
@@ -142,10 +143,20 @@ export function CinemaLightbox({ spot, onClose, onSelectSpot }: CinemaLightboxPr
               className="px-5 py-3.5 border-t flex flex-wrap items-center justify-between gap-3 text-[13px]"
               style={{ borderColor: "#26262b", color: "#a8a69e" }}
             >
-              <p className="max-w-[66ch]">{spot.summary}</p>
-              <span className="font-mono-meta text-[11.5px] shrink-0" style={{ color: "#d48d4c" }}>
-                {spot.deliverables}
-              </span>
+              <p className="m-0 max-w-[60ch]">{spot.summary}</p>
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="font-mono-meta text-[11.5px]" style={{ color: "#d48d4c" }}>
+                  {spot.deliverables}
+                </span>
+                <a
+                  href={`https://www.youtube.com/watch?v=${spot.youtubeId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white underline underline-offset-4 hover:text-[#fffa8d]"
+                >
+                  YouTube ↗
+                </a>
+              </div>
             </div>
           </motion.div>
         </motion.div>

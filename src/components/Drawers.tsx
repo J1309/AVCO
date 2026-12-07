@@ -61,7 +61,7 @@ function DrawerShell({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-[100] flex justify-end"
           style={{
             backgroundColor: "rgba(9, 9, 11, 0.72)",
             backdropFilter: "blur(8px)",

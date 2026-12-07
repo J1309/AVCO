@@ -252,10 +252,10 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
       const dx = event.clientX - drag.startX;
       const stepDx = event.clientX - drag.lastX;
       drag.lastX = event.clientX;
-      if (Math.abs(dx) > 4) drag.moved = true;
+      if (Math.abs(dx) > 8) drag.moved = true;
 
       const node = physicsRef.current[idx];
-      if (node) {
+      if (node && drag.moved) {
         node.x = Math.max(-72, Math.min(72, drag.originX + dx));
         node.va += Math.max(-0.025, Math.min(0.025, -stepDx * 0.0022));
       }
@@ -269,14 +269,23 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
     setTilt({ idx, rx: -relY * 6, ry: relX * 7 });
   };
 
-  const handlePointerUp = (idx: number, event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerUp = (
+    idx: number,
+    event: React.PointerEvent<HTMLDivElement>,
+    canceled = false
+  ) => {
     const drag = dragStateRef.current;
     if (!drag || drag.idx !== idx) return;
+    const wasClick = !canceled && !drag.moved;
     const node = physicsRef.current[idx];
     if (node) node.dragging = false;
     dragStateRef.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    const spot = spots[idx];
+    if (wasClick && spot && flippedId !== spot.id) {
+      onPlaySpot(spot);
     }
   };
 
@@ -417,8 +426,8 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
                   }}
                   onPointerDown={(e) => handlePointerDown(idx, e)}
                   onPointerMove={(e) => handlePointerMove(idx, e)}
-                  onPointerUp={(e) => handlePointerUp(idx, e)}
-                  onPointerCancel={(e) => handlePointerUp(idx, e)}
+                  onPointerUp={(e) => handlePointerUp(idx, e, false)}
+                  onPointerCancel={(e) => handlePointerUp(idx, e, true)}
                   className="relative w-full origin-top cursor-grab active:cursor-grabbing select-none will-change-transform"
                   style={{
                     zIndex: isHovered ? 30 : isActive ? 20 : 10,
@@ -485,7 +494,11 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
                             />
                             <button
                               type="button"
-                              onClick={() => onPlaySpot(spot)}
+                              onPointerDown={(e) => e.stopPropagation()}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onPlaySpot(spot);
+                              }}
                               aria-label={`Play commercial: ${spot.client} - ${spot.title}`}
                               className="group absolute inset-0 flex items-center justify-center bg-black/25 hover:bg-black/40 transition-colors cursor-pointer"
                             >
@@ -537,7 +550,11 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
 
                             <button
                               type="button"
-                              onClick={() => setFlippedId(spot.id)}
+                              onPointerDown={(e) => e.stopPropagation()}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setFlippedId(spot.id);
+                              }}
                               aria-label={`Inspect broadcast specs for ${spot.client}`}
                               title="Flip frame for broadcast specs"
                               className="rail-icon-btn shrink-0 w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer"
