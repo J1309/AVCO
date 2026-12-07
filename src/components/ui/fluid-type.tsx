@@ -594,31 +594,37 @@ export function FluidType({
     let visible = false;
     let busyUntil = 0;
     let disposed = false;
-    let intro = -1;
     let pointing = false;
+    let ambientActive = false;
+    let ambientPhase = -Math.PI * 0.42;
+    let lastPointerAt = -Infinity;
     const born = performance.now();
 
     const frame = (now: number) => {
       const dt = Math.min(1 / 20, Math.max(1 / 240, (now - then) / 1000));
       then = now;
       if (!still) {
-        if (intro >= 0 && !pointing) {
-          const t = (now - intro) / 2800;
-          if (t <= 1) {
-            mouse.x = W * (0.08 + 0.84 * t);
-            mouse.y = H * (0.5 + Math.sin(t * Math.PI * 2.5) * 0.22);
-            if (!seen) {
-              prevMouse.x = mouse.x;
-              prevMouse.y = mouse.y;
-              seen = true;
-              fresh = true;
-            }
-            busyUntil = now + 3000;
-          } else {
-            intro = -2;
-            seen = false;
-          }
+        // Release stationary cursor after 1.2s so the fluid never stalls on the hero
+        if (pointing && now - lastPointerAt > 1200) {
+          pointing = false;
+          ambientActive = false;
         }
+
+        // Perpetual figure-eight fluid sweep whenever the cursor is idle or outside
+        if (!pointing && now - lastPointerAt > 850) {
+          ambientPhase += dt * 0.92;
+          mouse.x = W * (0.5 + 0.44 * Math.sin(ambientPhase));
+          mouse.y = H * (0.5 + 0.23 * Math.sin(ambientPhase * 2.0 + 0.55));
+          if (!ambientActive || !seen) {
+            prevMouse.x = mouse.x;
+            prevMouse.y = mouse.y;
+            seen = true;
+            fresh = true;
+            ambientActive = true;
+          }
+          busyUntil = now + 3000;
+        }
+
         if (now < busyUntil) step(dt);
       }
       show();
@@ -637,7 +643,9 @@ export function FluidType({
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
-        if (visible && intro === -1 && !still) intro = performance.now();
+        if (visible && !still) {
+          busyUntil = performance.now() + 3000;
+        }
         wake();
       },
       { threshold: 0.25 }
@@ -648,24 +656,43 @@ export function FluidType({
       const b = box.getBoundingClientRect();
       mouse.x = e.clientX - b.left;
       mouse.y = e.clientY - b.top;
-      if (!seen || !pointing) {
+      if (!seen || !pointing || ambientActive) {
         prevMouse.x = mouse.x;
         prevMouse.y = mouse.y;
         seen = true;
         fresh = true;
       }
       pointing = true;
-      busyUntil = performance.now() + 3000;
+      ambientActive = false;
+      lastPointerAt = performance.now();
+      busyUntil = lastPointerAt + 3000;
       wake();
     };
 
     const onLeave = () => {
       pointing = false;
+      ambientActive = false;
       seen = false;
+      lastPointerAt = performance.now() - 400;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (still) return;
+      const kick = Math.max(-0.45, Math.min(0.45, e.deltaY * 0.0022));
+      ambientPhase += kick;
+      if (!pointing) {
+        mouse.x = W * (0.5 + 0.44 * Math.sin(ambientPhase));
+        mouse.y = H * (0.5 + 0.23 * Math.sin(ambientPhase * 2.0 + 0.55));
+        seen = true;
+        ambientActive = true;
+        busyUntil = performance.now() + 3000;
+        wake();
+      }
     };
 
     box.addEventListener("pointermove", onMove);
     box.addEventListener("pointerleave", onLeave);
+    box.addEventListener("wheel", onWheel, { passive: true });
 
     let timer = 0;
     const ro = new ResizeObserver(() => {
@@ -688,6 +715,7 @@ export function FluidType({
       ro.disconnect();
       box.removeEventListener("pointermove", onMove);
       box.removeEventListener("pointerleave", onLeave);
+      box.removeEventListener("wheel", onWheel);
       freeTargets();
       gl.deleteTexture(mask);
       gl.deleteBuffer(vbo);
