@@ -8,21 +8,21 @@ import { SplitText } from "gsap/SplitText";
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { AboutStudioSection } from "@/components/AboutStudioSection";
 import { CinemaLightbox } from "@/components/CinemaLightbox";
-import { DoodleCrewFooter } from "@/components/DoodleCrewFooter";
 import { Drawers, type DrawerKind } from "@/components/Drawers";
 import { PictureRailGallery } from "@/components/PictureRailGallery";
+import { StudioFooter } from "@/components/StudioFooter";
 import { TopDockNavbar } from "@/components/TopDockNavbar";
 import { FluidType } from "@/components/ui/fluid-type";
 import type { ThemeMode } from "@/components/ui/ink-spill-theme-switch";
 import { COMMERCIALS, type CommercialSpot } from "@/data/commercials";
-import { STICKY_SERVICES, STUDIO_PROOF_CARDS } from "@/data/lumenis-studio";
+import { STICKY_SERVICES, STUDIO_PROOF_CARDS } from "@/data/production";
 import type { EstimatorPath } from "@/lib/estimator";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/channel/UCwAPilW-SW69l56bLIk59aA";
 
-export function LumenisLanding() {
+export function StudioLanding() {
   const rootRef = useRef<HTMLDivElement>(null);
   const introStageRef = useRef<HTMLDivElement>(null);
   const servicesTrackRef = useRef<HTMLDivElement>(null);
@@ -123,7 +123,7 @@ export function LumenisLanding() {
         );
 
       // 2. Hairline rules draw 0% -> 100% width on scroll
-      gsap.utils.toArray<HTMLElement>(".lumenis-line").forEach((line) => {
+      gsap.utils.toArray<HTMLElement>(".avco-rule").forEach((line) => {
         gsap.fromTo(
           line,
           { scaleX: 0 },
@@ -306,19 +306,19 @@ export function LumenisLanding() {
       </div>
 
       {/* =======================================================
-          NEW NAVBAR: LEFTMOST EDGE LOGO + THREEUI SABLE TOP DOCK + INK SPILL SWITCH
+          NAVBAR: EDGE BRAND + BESPOKE TOP DOCK + INK SPILL SWITCH
           ======================================================= */}
       <TopDockNavbar theme={theme} onThemeChange={setTheme} />
 
       <main id="main-content">
         {/* =======================================================
-            HERO: WHITE CANVAS + ENLARGED FLUIDTYPE LIQUID GLASS
+            HERO: FLUIDTYPE LIQUID GLASS STAGE
             ======================================================= */}
         <section id="top" className="hero">
-          <div className="lumenis-container flex-1 flex flex-col">
+          <div className="avco-container flex-1 flex flex-col">
             <div className="hero-text-wrapper">
               <div className="logo-holder">
-                {/* Enlarged interactive WebGL2 FluidType wordmark on pure white ground */}
+                {/* Interactive WebGL2 FluidType wordmark with perpetual ambient wave */}
                 <div className="hero-fluid-stage">
                   <FluidType
                     lines={["AIVIDEOS.CO"]}
@@ -424,7 +424,7 @@ export function LumenisLanding() {
 
                   <div className="hero-button-holder">
                     <div className="animate-on-load">
-                      <a href="#contact" className="lumenis-btn">
+                      <a href="#contact" className="avco-btn">
                         <span className="button-text-holder">
                           <span className="button-text">Start a Project</span>
                           <span className="button-text" aria-hidden="true">
@@ -439,7 +439,7 @@ export function LumenisLanding() {
                       <button
                         type="button"
                         onClick={() => setActiveSpot(COMMERCIALS[0])}
-                        className="lumenis-btn secondary"
+                        className="avco-btn secondary"
                       >
                         <span className="button-text-holder">
                           <span className="button-text">Watch Flagship Reel</span>
@@ -474,7 +474,7 @@ export function LumenisLanding() {
             SERVICES: MINIMAL ARCHITECTURAL "WHY WORK WITH US" DECK
             ======================================================= */}
         <section id="services" className="section-spacing">
-          <div className="lumenis-container mb-12">
+          <div className="avco-container mb-12">
             <div className="grid-title">
               <div className="grid-title-container">
                 <div className="paragraph-title">Services we can help</div>
@@ -602,7 +602,7 @@ export function LumenisLanding() {
             REPEATING GIANT WORDMARK SPLIT + PROOF / ETHICS GRID
             ======================================================= */}
         <section className="section-spacing">
-          <div className="lumenis-container-wide">
+          <div className="avco-container-wide">
             <div className="text-center">
               <p className="paragraph-title m-0">how it holds up</p>
             </div>
@@ -659,7 +659,7 @@ export function LumenisLanding() {
               <button
                 type="button"
                 onClick={() => setActiveDrawer("disclosure")}
-                className="lumenis-btn secondary"
+                className="avco-btn secondary"
               >
                 <span className="button-text-holder">
                   <span className="button-text">Read AI Disclosure &amp; Broadcast FAQ</span>
@@ -675,9 +675,9 @@ export function LumenisLanding() {
       </main>
 
       {/* =======================================================
-          SKETCHBOOK DOODLE CREW FOOTER (21st.dev @kedhareswer)
+          COMPACT EDITORIAL STUDIO FOOTER
           ======================================================= */}
-      <DoodleCrewFooter
+      <StudioFooter
         selectedPath={selectedPath}
         onChangePath={setSelectedPath}
         onPlaySpot={setActiveSpot}

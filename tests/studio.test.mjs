@@ -19,15 +19,33 @@ test("commercial catalog contains all 19 real spots with valid YouTube IDs and H
   }
 });
 
-test("Lumenis landing contains zero template leftovers (Lorem ipsum, BananaWave, Lumenis)", () => {
-  const landing = fs.readFileSync(path.join(rootDir, "src/components/LumenisLanding.tsx"), "utf8");
-  const data = fs.readFileSync(path.join(rootDir, "src/data/lumenis-studio.ts"), "utf8");
-  const combined = `${landing}\n${data}`.toLowerCase();
+test("codebase contains zero template leftovers (Lumenis, Lorem ipsum, BananaWave, dock captions)", () => {
+  const srcRoot = path.join(rootDir, "src");
+  const files = [];
 
-  assert.equal(combined.includes("lorem ipsum"), false, "Found Lorem ipsum placeholder");
-  assert.equal(combined.includes("bananawave"), false, "Found BananaWave placeholder");
-  assert.equal(combined.includes("head of vibes"), false, "Found Head of Vibes placeholder");
-  assert.equal(combined.includes("webflow stuff"), false, "Found Webflow template link");
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx|css)$/.test(entry.name)) files.push(full);
+    }
+  }
+
+  walk(srcRoot);
+  for (const file of files) {
+    const content = fs.readFileSync(file, "utf8").toLowerCase();
+    const rel = path.relative(rootDir, file);
+    assert.equal(content.includes("lumenis"), false, `Found lumenis reference in ${rel}`);
+    assert.equal(content.includes("lorem ipsum"), false, `Found Lorem ipsum placeholder in ${rel}`);
+    assert.equal(content.includes("bananawave"), false, `Found BananaWave placeholder in ${rel}`);
+    assert.equal(content.includes("head of vibes"), false, `Found Head of Vibes placeholder in ${rel}`);
+    assert.equal(content.includes("webflow stuff"), false, `Found Webflow template link in ${rel}`);
+    assert.equal(
+      content.includes("move across the dock"),
+      false,
+      `Found inherited dock caption in ${rel}`
+    );
+  }
 });
 
 test("zero em-dashes or en-dashes appear anywhere in src/ copy and components", () => {

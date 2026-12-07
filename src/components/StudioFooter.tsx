@@ -12,7 +12,7 @@ import { COMMERCIALS, type CommercialSpot } from "@/data/commercials";
 import type { DrawerKind } from "@/components/Drawers";
 import { estimateProductionScope, type EstimatorPath } from "@/lib/estimator";
 
-interface DoodleCrewFooterProps {
+interface StudioFooterProps {
   selectedPath: EstimatorPath;
   onChangePath: (path: EstimatorPath) => void;
   onPlaySpot: (spot: CommercialSpot) => void;
@@ -30,16 +30,16 @@ const NAV_LINKS = [
 
 /**
  * Compact editorial studio footer:
- * - Warm paper surface (#faf9f4) with crisp architectural hairlines
+ * - Warm paper / darkroom ink surface with crisp architectural hairlines
  * - Single-row interactive scope selector + inline brief bar + 3 link columns
- * - Clean full-width typographic wordmark strip (no character illustrations)
+ * - Clean full-width typographic wordmark strip
  */
-export function DoodleCrewFooter({
+export function StudioFooter({
   selectedPath,
   onChangePath,
   onPlaySpot,
   onOpenDrawer,
-}: DoodleCrewFooterProps) {
+}: StudioFooterProps) {
   const [email, setEmail] = useState("");
   const [briefError, setBriefError] = useState<string | null>(null);
   const [submittedBrief, setSubmittedBrief] = useState<string | null>(null);
@@ -81,7 +81,7 @@ export function DoodleCrewFooter({
 
   return (
     <footer id="contact" className="studio-footer">
-      <div className="lumenis-container">
+      <div className="avco-container">
         {/* Compact Top Row: Scope Bar + 3 Navigation Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-7 items-start">
           <div className="lg:col-span-6 flex flex-col gap-3.5">
@@ -199,11 +199,11 @@ export function DoodleCrewFooter({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="text-field-lumenis !h-[42px] rounded-full flex-1 text-[14px]"
+                  className="avco-field !h-[42px] rounded-full flex-1 text-[14px]"
                 />
                 <button
                   type="submit"
-                  className="lumenis-btn !py-2.5 !px-5 !text-[14px] shrink-0"
+                  className="avco-btn !py-2.5 !px-5 !text-[14px] shrink-0"
                 >
                   <span className="button-text-holder">
                     <span className="button-text">Scope Spot</span>
@@ -319,7 +319,7 @@ export function DoodleCrewFooter({
           </div>
         </div>
 
-        {/* Sleek Typographic Wordmark Band (no illustrations) */}
+        {/* Sleek Typographic Wordmark Band */}
         <div
           className="border-t py-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
           style={{ borderColor: "var(--tokens--border)" }}

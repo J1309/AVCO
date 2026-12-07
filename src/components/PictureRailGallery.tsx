@@ -308,7 +308,7 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
       />
 
       {/* Editorial header */}
-      <div className="lumenis-container relative z-20 mb-10">
+      <div className="avco-container relative z-20 mb-10">
         <div className="grid-title">
           <div className="grid-title-container">
             <div className="paragraph-title">selected commercial reels</div>
@@ -583,7 +583,7 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
                                 className="text-[11px] font-bold uppercase tracking-[0.14em]"
                                 style={{ color: "var(--tokens--text-primary)" }}
                               >
-                                Production Label
+                                Broadcast Spec
                               </span>
                               <span
                                 className="text-[11px] font-semibold uppercase"
@@ -661,7 +661,7 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
       </div>
 
       {/* Bottom One-by-One Gallery Bench Controls */}
-      <div className="lumenis-container relative z-20 pt-2">
+      <div className="avco-container relative z-20 pt-2">
         <div
           className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t"
           style={{ borderColor: "var(--tokens--border)" }}
@@ -709,7 +709,7 @@ export function PictureRailGallery({ onPlaySpot, onOpenArchive }: PictureRailGal
           <button
             type="button"
             onClick={onOpenArchive}
-            className="lumenis-btn accent-yellow"
+            className="avco-btn accent-yellow"
           >
             <span className="button-text-holder">
               <span className="button-text">Browse All {COMMERCIALS.length} Spots</span>

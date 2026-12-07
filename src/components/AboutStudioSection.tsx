@@ -179,8 +179,8 @@ export function AboutStudioSection() {
       className="section-spacing"
       style={{ backgroundColor: "var(--tokens--background-base)" }}
     >
-      <div className="lumenis-container">
-        <div className="lumenis-line mb-14" />
+      <div className="avco-container">
+        <div className="avco-rule mb-14" />
 
         <div className="flex flex-col gap-12">
           {/* Header with scrubbed SplitText headline + filter pills */}

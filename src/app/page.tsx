@@ -1,5 +1,5 @@
-import { LumenisLanding } from "@/components/LumenisLanding";
+import { StudioLanding } from "@/components/StudioLanding";
 
 export default function HomePage() {
-  return <LumenisLanding />;
+  return <StudioLanding />;
 }
