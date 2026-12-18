@@ -271,11 +271,16 @@ export function StudioLanding() {
       </a>
 
       {/* =======================================================
-          PRELOADER: CINEMATIC FITTED AIVIDEOS WORDMARK ONLY
+          PRELOADER: MINIMAL WHITE VIEWFINDER FRAME + FITTED AIVIDEOS
           ======================================================= */}
       <div ref={introStageRef} className="intro-cover-stage" aria-hidden="true">
         <div className="intro-cover-frame intro-preview-card">
           <div className="intro-cover-wipe" />
+          {/* 4 architectural corner bracket lines on the edges of the box */}
+          <span className="intro-corner tl" />
+          <span className="intro-corner tr" />
+          <span className="intro-corner bl" />
+          <span className="intro-corner br" />
           <div className="intro-preview-body">
             <div className="intro-preview-mask">
               <span className="intro-preview-word">AIVIDEOS</span>

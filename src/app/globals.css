@@ -217,7 +217,7 @@ li {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--tokens--background-base);
+  background-color: #ffffff;
   pointer-events: none;
   overflow: hidden;
 }
@@ -225,7 +225,7 @@ li {
 .intro-cover-wipe {
   position: absolute;
   inset: 0;
-  background-color: #fffa8d;
+  background-color: #f4f3ef;
   transform-origin: top center;
   z-index: 3;
 }
@@ -236,9 +236,44 @@ li {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #111110;
-  border: 1px solid #141412;
-  box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.45);
+  background-color: #ffffff;
+  border: 1px solid rgba(20, 20, 18, 0.14);
+}
+
+.intro-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.intro-corner.tl {
+  top: 16px;
+  left: 16px;
+  border-top: 2px solid #141414;
+  border-left: 2px solid #141414;
+}
+
+.intro-corner.tr {
+  top: 16px;
+  right: 16px;
+  border-top: 2px solid #141414;
+  border-right: 2px solid #141414;
+}
+
+.intro-corner.bl {
+  bottom: 16px;
+  left: 16px;
+  border-bottom: 2px solid #141414;
+  border-left: 2px solid #141414;
+}
+
+.intro-corner.br {
+  bottom: 16px;
+  right: 16px;
+  border-bottom: 2px solid #141414;
+  border-right: 2px solid #141414;
 }
 
 .intro-preview-body {
@@ -246,11 +281,11 @@ li {
   z-index: 1;
   width: 100%;
   height: 100%;
-  padding: 6%;
+  padding: 8%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #111110;
+  background-color: #ffffff;
 }
 
 .intro-preview-mask {
@@ -265,12 +300,12 @@ li {
   white-space: nowrap;
   text-align: center;
   font-family: var(--font-logo);
-  font-size: clamp(28px, 16.5cqw, 164px);
+  font-size: clamp(28px, 16cqw, 160px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.92;
   text-transform: uppercase;
-  color: #f6f5f0;
+  color: #141414;
   will-change: transform, opacity;
 }
 
@@ -278,9 +313,9 @@ li {
   position: absolute;
   bottom: 0;
   left: 0;
-  height: 4px;
+  height: 2px;
   width: 0%;
-  background-color: var(--tokens--accent);
+  background-color: #141414;
   z-index: 4;
 }
 
