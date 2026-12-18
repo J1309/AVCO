@@ -43,15 +43,15 @@ export function StudioFooter({ onPlaySpot, onOpenDrawer }: StudioFooterProps) {
       ]}
       name="aivideos.co · Rhode Island"
       year={2026}
-      accent="var(--tokens--primary)"
-      ink="var(--tokens--text-primary)"
-      muted="var(--tokens--text-tertiary)"
-      background="var(--tokens--surface)"
+      accent="var(--avco-footer-accent)"
+      ink="var(--avco-footer-ink)"
+      muted="var(--avco-footer-muted)"
+      background="var(--avco-footer-bg)"
       fontSans="var(--font-heading)"
       height="84svh"
       stickers={[
         { badge: "clapper", x: 1.5, y: 66, size: 0.9, rotate: -8, color: "#fffa8d" },
-        { badge: "camera", x: 10.5, y: 98, size: 0.74, rotate: 10, color: "#eceae0" },
+        { badge: "camera", x: 10.5, y: 98, size: 0.74, rotate: 10, color: "#dceeff" },
         {
           badge: "reel",
           x: 63,
@@ -62,14 +62,14 @@ export function StudioFooter({ onPlaySpot, onOpenDrawer }: StudioFooterProps) {
           behind: true,
           color: "#e4f2d8",
         },
-        { badge: "shield", x: 99, y: 84, size: 0.6, rotate: 6, shape: "oval", color: "#dff3ec" },
+        { badge: "shield", x: 99, y: 84, size: 0.6, rotate: 6, shape: "oval", color: "#e8ddff" },
       ]}
       brandSlot={
         <a
           href="#top"
           aria-label="aivideos.co home"
           className="inline-flex items-center font-bold uppercase tracking-[-0.02em] text-[17px]"
-          style={{ fontFamily: "var(--font-logo)", color: "var(--tokens--text-primary)" }}
+          style={{ fontFamily: "var(--font-logo)", color: "var(--avco-footer-accent)" }}
         >
           aivideos.co
         </a>

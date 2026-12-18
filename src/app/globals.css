@@ -54,6 +54,11 @@
   --container-pad: clamp(20px, 3vw, 44px);
   --section-space: 64px;
   --radius-pill: 300px;
+
+  --avco-footer-accent: #0a45ff;
+  --avco-footer-ink: #1b2747;
+  --avco-footer-muted: #4b5d7a;
+  --avco-footer-bg: #f3f6fc;
 }
 
 /* =========================================================
@@ -61,6 +66,10 @@
    ========================================================= */
 html[data-theme="dark"] {
   color-scheme: dark;
+  --avco-footer-accent: #fffa8d;
+  --avco-footer-ink: #f4f3ee;
+  --avco-footer-muted: #a6a59d;
+  --avco-footer-bg: #121210;
   --tokens--background-base: #0c0c0b;
   --tokens--background-alt: #1b1b18;
   --tokens--surface: #141412;
@@ -208,7 +217,7 @@ li {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
+  background-color: var(--tokens--background-base);
   pointer-events: none;
   overflow: hidden;
 }
@@ -216,7 +225,7 @@ li {
 .intro-cover-wipe {
   position: absolute;
   inset: 0;
-  background-color: #141414;
+  background-color: #fffa8d;
   transform-origin: top center;
   z-index: 3;
 }
@@ -227,8 +236,9 @@ li {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid #141414;
+  background-color: #111110;
+  border: 1px solid #141412;
+  box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.45);
 }
 
 .intro-preview-body {
@@ -240,7 +250,13 @@ li {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
+  background-color: #111110;
+}
+
+.intro-preview-mask {
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0.08em 0.04em;
 }
 
 .intro-preview-word {
@@ -249,13 +265,13 @@ li {
   white-space: nowrap;
   text-align: center;
   font-family: var(--font-logo);
-  font-size: clamp(28px, 16.5cqw, 148px);
+  font-size: clamp(28px, 16.5cqw, 164px);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 0.92;
   text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.5px #141414;
+  color: #f6f5f0;
+  will-change: transform, opacity;
 }
 
 .intro-cover-bar {

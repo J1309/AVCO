@@ -80,31 +80,42 @@ export function StudioLanding() {
         return;
       }
 
-      // 1. Preloader shrinking Hero-preview cover timeline + hero reveal
+      // 1. Cinematic Preloader: curtain lift -> fitted AIVIDEOS reveal -> dramatic frame shrink -> hero entrance
       const introTl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
       introTl
         .fromTo(
           ".intro-cover-bar",
           { width: "0%" },
-          { width: "100%", duration: 0.65, ease: "power2.inOut" },
+          { width: "100%", duration: 0.8, ease: "power2.inOut" },
           0.08
         )
         .to(
           ".intro-cover-wipe",
-          { height: "0px", duration: 0.45, ease: "power3.inOut" },
-          0.42
+          { height: "0px", duration: 0.52, ease: "power4.inOut" },
+          0.16
+        )
+        .fromTo(
+          ".intro-preview-word",
+          { yPercent: 112, scale: 1.12, opacity: 0 },
+          { yPercent: 0, scale: 1, opacity: 1, duration: 0.68, ease: "power4.out" },
+          0.3
         )
         .to(
           ".intro-cover-frame",
-          { width: "48%", height: "54%", duration: 0.68, ease: "expo.inOut" },
-          0.74
+          { width: "46%", height: "54%", duration: 0.78, ease: "expo.inOut" },
+          0.98
+        )
+        .to(
+          ".intro-cover-frame",
+          { y: -22, scale: 0.96, duration: 0.44, ease: "power3.inOut" },
+          1.66
         )
         .to(
           ".intro-cover-stage",
           {
             opacity: 0,
-            duration: 0.42,
+            duration: 0.44,
             ease: "power2.out",
             onComplete: () => {
               if (introStageRef.current) {
@@ -112,25 +123,25 @@ export function StudioLanding() {
               }
             },
           },
-          1.26
+          1.68
         )
         .fromTo(
           ".hero-fluid-stage",
           { y: 40, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.68, ease: "power4.out" },
-          1.3
+          1.72
         )
         .fromTo(
           ".animate-on-load",
           { y: 48, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.68, stagger: 0.05, ease: "power3.out" },
-          1.42
+          1.82
         )
         .fromTo(
           ".avco-top-nav-shell",
           { yPercent: -100, opacity: 0 },
           { yPercent: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
-          1.52
+          1.9
         );
 
       // 2. Hairline rules draw 0% -> 100% width on scroll
@@ -260,13 +271,15 @@ export function StudioLanding() {
       </a>
 
       {/* =======================================================
-          PRELOADER: CLEAN FITTED AIVIDEOS WORDMARK ONLY
+          PRELOADER: CINEMATIC FITTED AIVIDEOS WORDMARK ONLY
           ======================================================= */}
       <div ref={introStageRef} className="intro-cover-stage" aria-hidden="true">
         <div className="intro-cover-frame intro-preview-card">
           <div className="intro-cover-wipe" />
           <div className="intro-preview-body">
-            <span className="intro-preview-word">AIVIDEOS</span>
+            <div className="intro-preview-mask">
+              <span className="intro-preview-word">AIVIDEOS</span>
+            </div>
           </div>
           <div className="intro-cover-bar" />
         </div>
