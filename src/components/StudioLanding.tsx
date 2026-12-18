@@ -5,7 +5,8 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { AboutStudioSection } from "@/components/AboutStudioSection";
 import { CinemaLightbox } from "@/components/CinemaLightbox";
 import { Drawers, type DrawerKind } from "@/components/Drawers";
@@ -16,7 +17,6 @@ import { FluidType } from "@/components/ui/fluid-type";
 import type { ThemeMode } from "@/components/ui/ink-spill-theme-switch";
 import { COMMERCIALS, type CommercialSpot } from "@/data/commercials";
 import { STICKY_SERVICES, STUDIO_PROOF_CARDS } from "@/data/production";
-import type { EstimatorPath } from "@/lib/estimator";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -28,10 +28,21 @@ export function StudioLanding() {
   const servicesTrackRef = useRef<HTMLDivElement>(null);
 
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [activeReviewIdx, setActiveReviewIdx] = useState(0);
+  const [reviewPaused, setReviewPaused] = useState(false);
   const [activeSpot, setActiveSpot] = useState<CommercialSpot | null>(null);
   const [activeDrawer, setActiveDrawer] = useState<DrawerKind>(null);
-  const [selectedPath, setSelectedPath] = useState<EstimatorPath>("premier");
   const [theme, setTheme] = useState<ThemeMode>("light");
+
+  // Auto-advance the boxless review statements one by one
+  useEffect(() => {
+    if (reviewPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActiveReviewIdx((prev) => (prev + 1) % STUDIO_PROOF_CARDS.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [reviewPaused]);
 
   // Restore persisted theme preference cleanly after hydration
   useEffect(() => {
@@ -62,7 +73,7 @@ export function StudioLanding() {
           gsap.set(introStageRef.current, { display: "none" });
         }
         gsap.set(".avco-top-nav-shell", { yPercent: 0, opacity: 1 });
-        gsap.set(".hero-fluid-stage, .animate-on-load, .partner-animate, .testimonial-item", {
+        gsap.set(".hero-fluid-stage, .animate-on-load, .partner-animate", {
           opacity: 1,
           y: 0,
         });
@@ -196,7 +207,7 @@ export function StudioLanding() {
         });
       }
 
-      // 6. Repeating 4-layer giant wordmark scroll stagger + proof cards rise
+      // 6. Repeating 4-layer giant wordmark scroll stagger
       gsap.fromTo(
         ".logo-animation-half",
         { y: 40, opacity: 0.25 },
@@ -210,23 +221,6 @@ export function StudioLanding() {
             start: "top 85%",
             end: "top 25%",
             scrub: true,
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".testimonial-item",
-        { y: 48, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".testimonial-holder",
-            start: "top 85%",
-            once: true,
           },
         }
       );
@@ -252,14 +246,12 @@ export function StudioLanding() {
     });
   };
 
-  const handleScopeFromService = (serviceId: (typeof STICKY_SERVICES)[number]["id"]) => {
-    const mapped: EstimatorPath =
-      serviceId === "express" ? "express" : serviceId === "enterprise" ? "enterprise" : "premier";
-    setSelectedPath(mapped);
+  const handleScopeFromService = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const activeService = STICKY_SERVICES[activeServiceIdx];
+  const activeReview = STUDIO_PROOF_CARDS[activeReviewIdx];
 
   return (
     <div ref={rootRef}>
@@ -268,38 +260,13 @@ export function StudioLanding() {
       </a>
 
       {/* =======================================================
-          HERO-PREVIEW PRELOADER
+          PRELOADER: CLEAN FITTED AIVIDEOS WORDMARK ONLY
           ======================================================= */}
       <div ref={introStageRef} className="intro-cover-stage" aria-hidden="true">
         <div className="intro-cover-frame intro-preview-card">
           <div className="intro-cover-wipe" />
           <div className="intro-preview-body">
-            <div className="flex items-center justify-between w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-[#555550]">
-              <span>aivideos.co</span>
-              <span>Rhode Island · 4K ProRes HQ</span>
-            </div>
-
-            <div className="my-auto py-8 text-center">
-              <span
-                className="block uppercase font-bold tracking-[-0.04em] leading-none"
-                style={{
-                  fontFamily: "var(--font-logo)",
-                  fontSize: "clamp(48px, 11vw, 156px)",
-                  color: "transparent",
-                  WebkitTextStroke: "1.5px #141414",
-                }}
-              >
-                aivideos.co
-              </span>
-              <p className="mt-4 mb-0 text-[13px] font-semibold uppercase tracking-[0.16em] text-[#333333]">
-                Broadcast commercials · Built at AI speed
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between w-full text-[11px] font-semibold uppercase tracking-[0.12em] text-[#555550]">
-              <span>Broadcast Spots / Brand Films / Talent Scans</span>
-              <span>5-10 Business Days</span>
-            </div>
+            <span className="intro-preview-word">AIVIDEOS</span>
           </div>
           <div className="intro-cover-bar" />
         </div>
@@ -558,7 +525,7 @@ export function StudioLanding() {
 
                     <button
                       type="button"
-                      onClick={() => handleScopeFromService(activeService.id)}
+                      onClick={handleScopeFromService}
                       className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-white hover:text-[#fffa8d] bg-transparent border-0 cursor-pointer transition-colors"
                     >
                       <span>Scope this path</span>
@@ -622,40 +589,115 @@ export function StudioLanding() {
               </div>
             </div>
 
-            <div className="testimonial-holder">
-              {STUDIO_PROOF_CARDS.map((card) => (
-                <article key={card.id} className="testimonial-item">
-                  <p
-                    className="m-0 text-[15.5px] leading-[1.52]"
-                    style={{ color: "var(--tokens--text-secondary)" }}
+            {/* Boxless One-by-One Editorial Review & Proof Ticker */}
+            <div
+              className="relative z-10 max-w-[960px] mx-auto pt-4 pb-6"
+              onMouseEnter={() => setReviewPaused(true)}
+              onMouseLeave={() => setReviewPaused(false)}
+              onFocusCapture={() => setReviewPaused(true)}
+              onBlurCapture={() => setReviewPaused(false)}
+            >
+              <div className="min-h-[220px] sm:min-h-[200px] flex items-center justify-center text-center">
+                <AnimatePresence mode="wait">
+                  <motion.article
+                    key={activeReview.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full flex flex-col items-center gap-6"
                   >
-                    &ldquo;{card.quote}&rdquo;
-                  </p>
+                    <p
+                      className="m-0 font-medium tracking-[-0.02em] leading-[1.32] max-w-[38ch]"
+                      style={{
+                        fontFamily: "var(--font-heading)",
+                        fontSize: "clamp(22px, 2.7vw, 36px)",
+                        color: "var(--tokens--text-primary)",
+                      }}
+                    >
+                      &ldquo;{activeReview.quote}&rdquo;
+                    </p>
 
-                  <div className="testimonial-user-holder">
-                    <img
-                      src={card.thumb}
-                      alt={card.thumbAlt}
-                      loading="lazy"
-                      className="testimonial-user"
-                    />
-                    <div className="testimonial-content">
-                      <div className="paragraph-title text-[14px] text-left">
-                        {card.label}
+                    <div className="inline-flex items-center gap-3.5">
+                      <img
+                        src={activeReview.thumb}
+                        alt={activeReview.thumbAlt}
+                        loading="lazy"
+                        className="w-11 h-11 rounded-full object-cover border"
+                        style={{ borderColor: "var(--tokens--border)" }}
+                      />
+                      <div className="text-left">
+                        <div className="paragraph-title text-[13.5px]">{activeReview.label}</div>
+                        <p
+                          className="m-0 text-[13px]"
+                          style={{ color: "var(--tokens--text-tertiary)" }}
+                        >
+                          {activeReview.sublabel}
+                        </p>
                       </div>
-                      <p
-                        className="m-0 text-[13.5px]"
-                        style={{ color: "var(--tokens--text-tertiary)" }}
-                      >
-                        {card.sublabel}
-                      </p>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </motion.article>
+                </AnimatePresence>
+              </div>
+
+              {/* Minimal borderless stepper controls */}
+              <div className="mt-8 flex items-center justify-center gap-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveReviewIdx(
+                      (prev) => (prev - 1 + STUDIO_PROOF_CARDS.length) % STUDIO_PROOF_CARDS.length
+                    )
+                  }
+                  aria-label="Previous studio review"
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-transparent border cursor-pointer transition-opacity hover:opacity-70"
+                  style={{
+                    borderColor: "var(--tokens--border)",
+                    color: "var(--tokens--text-primary)",
+                  }}
+                >
+                  <ArrowLeft size={15} weight="bold" aria-hidden="true" />
+                </button>
+
+                <div className="flex items-center gap-2" aria-label="Review progress">
+                  {STUDIO_PROOF_CARDS.map((item, idx) => {
+                    const active = idx === activeReviewIdx;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setActiveReviewIdx(idx)}
+                        aria-label={`Show statement ${idx + 1}: ${item.label}`}
+                        className="h-[3px] rounded-full border-0 p-0 cursor-pointer transition-all duration-300"
+                        style={{
+                          width: active ? "28px" : "8px",
+                          backgroundColor: active
+                            ? "var(--tokens--text-primary)"
+                            : "var(--tokens--border)",
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveReviewIdx((prev) => (prev + 1) % STUDIO_PROOF_CARDS.length)
+                  }
+                  aria-label="Next studio review"
+                  className="w-9 h-9 rounded-full flex items-center justify-center bg-transparent border cursor-pointer transition-opacity hover:opacity-70"
+                  style={{
+                    borderColor: "var(--tokens--border)",
+                    color: "var(--tokens--text-primary)",
+                  }}
+                >
+                  <ArrowRight size={15} weight="bold" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="mt-10 flex justify-center">
+            <div className="mt-8 flex justify-center">
               <button
                 type="button"
                 onClick={() => setActiveDrawer("disclosure")}
@@ -675,11 +717,9 @@ export function StudioLanding() {
       </main>
 
       {/* =======================================================
-          COMPACT EDITORIAL STUDIO FOOTER
+          INTERACTIVE STICKER STUDIO FOOTER
           ======================================================= */}
       <StudioFooter
-        selectedPath={selectedPath}
-        onChangePath={setSelectedPath}
         onPlaySpot={setActiveSpot}
         onOpenDrawer={setActiveDrawer}
       />
